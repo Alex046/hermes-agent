@@ -751,7 +751,7 @@ def _explicit_model_override(provider: str, model: str, *, config: Optional[dict
     if isinstance(entry, dict):
         return entry
     model_lower = model_key.lower()
-    return next((mdata for mid, mdata in section.items() if mid != "_default" and mid.lower() == model_lower and isinstance(mdata, dict)), None)
+    return next((mdata for mid, mdata in section.items() if isinstance(mid, str) and mid != "_default" and mid.lower() == model_lower and isinstance(mdata, dict)), None)
 
 
 def _default_model_override(provider: str, *, config: Optional[dict[str, Any]] = None) -> Optional[dict[str, Any]]:
